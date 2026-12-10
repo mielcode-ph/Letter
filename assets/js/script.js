@@ -61,7 +61,6 @@ const forwardReel = document.querySelector(".reel-forward");
 document.querySelector(".bouquet-song strong").textContent = trackData[0].title;
 document.querySelector(".bouquet-song small").textContent = `${trackData[0].artist} · your song`;
 let activeTrack = -1;
-let voiceTimer;
 let lastFocusedElement;
 let seekTimer;
 let activeSeekReel;
@@ -341,55 +340,7 @@ document.getElementById("bouquet-play").addEventListener("click", () => {
 });
 updateTrackUI();
 
-const voiceButton = document.getElementById("voice-button");
-const voiceProgress = document.getElementById("voice-progress");
-function stopVoiceNote() {
-  window.clearInterval(voiceTimer);
-  voiceTimer = undefined;
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  voiceButton.textContent = "▶";
-  voiceButton.setAttribute("aria-label", "Play voice note");
-  voiceProgress.style.width = "0%";
-}
-function playVoiceNote() {
-  if (voiceTimer) {
-    stopVoiceNote();
-    return;
-  }
-  voiceButton.textContent = "Ⅱ";
-  voiceButton.setAttribute("aria-label", "Pause voice note");
-  let seconds = 0;
-  voiceProgress.style.width = "0%";
-  voiceTimer = window.setInterval(() => {
-    seconds += 1;
-    voiceProgress.style.width = `${Math.min(seconds / 18 * 100, 100)}%`;
-    if (seconds >= 18) {
-      window.clearInterval(voiceTimer);
-      voiceTimer = undefined;
-      voiceButton.textContent = "▶";
-      voiceButton.setAttribute("aria-label", "Play voice note");
-    }
-  }, 1000);
-  if ("speechSynthesis" in window) {
-    const note = new SpeechSynthesisUtterance("Hey undefined, just wanted to say that I hope this makes you smile. I miss you already, and I'm really glad you are in my life. Press play. All my love, Heart.");
-    note.rate = 0.88;
-    note.pitch = 1.08;
-    note.onend = () => {
-      if (voiceTimer) {
-        window.clearInterval(voiceTimer);
-        voiceTimer = undefined;
-        voiceProgress.style.width = "100%";
-        voiceButton.textContent = "▶";
-        voiceButton.setAttribute("aria-label", "Play voice note");
-      }
-    };
-    window.speechSynthesis.speak(note);
-  }
-}
-voiceButton.addEventListener("click", playVoiceNote);
-
 function closeModals() {
-  stopVoiceNote();
   modalBackdrop.hidden = true;
   modalBackdrop.querySelectorAll(".modal").forEach((modal) => { modal.hidden = true; });
   daydreamVideo.removeAttribute("src");
