@@ -1,0 +1,28 @@
+:root{color-scheme:light;--cream:#f8f3ec;--paper:#fffcf6;--ink:#413631;--rose:#ce8793;--line:#eadfd4;font-family:"DM Sans",sans-serif}
+*{box-sizing:border-box}
+body{display:grid;min-width:320px;min-height:100vh;margin:0;padding:24px;place-items:center;color:var(--ink);background:radial-gradient(ellipse at 50% 15%,#f4e3df 0,transparent 50%),var(--cream)}
+button{font:inherit}
+button:focus-visible{outline:3px solid #a95f70;outline-offset:4px}
+.install-card{width:min(100%,440px);padding:24px 34px 28px;border:1px solid #fff9;border-radius:20px;background:var(--paper);box-shadow:0 22px 70px #62493616;text-align:center}
+.download-size{display:flex;align-items:center;gap:10px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fffaf4;font-size:12px}
+.download-size>span:first-child{color:var(--rose);font-size:18px}
+.download-size strong{margin-left:auto;color:#725b53;font-size:11px;white-space:nowrap}
+.online-note{margin:9px 0 20px;color:#8c8079;font-size:11px;line-height:1.5}
+.install-options{display:grid;gap:10px}
+.install-action,.retry-action{width:100%;min-height:48px;padding:12px 18px;border:0;border-radius:999px;color:#fff;background:#bd7884;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s}
+.install-action:hover:not(:disabled),.retry-action:hover{transform:translateY(-1px);background:#aa6875}
+.install-action:disabled{cursor:wait;opacity:.65}
+.continue-action{display:grid;min-height:46px;padding:11px 18px;place-items:center;border:1px solid var(--line);border-radius:999px;color:#665852;background:transparent;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s,border-color .2s}
+.continue-action:hover{border-color:#d6b7b4;background:#fff8f4}
+.install-status{min-height:20px;margin:12px 0;color:#786b65;font-size:12px;line-height:1.5}
+.download-progress{margin-top:22px;text-align:left}
+.progress-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;color:#665852;font-size:12px}
+.progress-label strong{color:#a96370}
+.progress-track{height:9px;overflow:hidden;border-radius:99px;background:#f0e5df}
+.progress-track>span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d8959e,#bd7884);transition:width .18s ease}
+.progress-detail{min-height:18px;margin:8px 0 0;color:#897c75;font-size:11px}
+.retry-action{margin-top:8px;background:#73615b}
+.install-footnote{margin:19px 0 0;color:#9a8f88;font-size:10px;line-height:1.5}
+[hidden]{display:none!important}
+@media(max-width:420px){body{padding:16px}.install-card{padding:24px 22px 24px}.download-size{gap:7px;padding:12px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}

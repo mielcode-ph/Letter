@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3ec">
+  <meta name="description" content="Install your mixtape and save its songs for offline listening.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/install.css">
+  <title>Keep your mixtape</title>
+</head>
+<body>
+  <main class="install-card">
+    <div class="download-size"><span aria-hidden="true">♫</span><span>9 songs for offline listening</span><strong>about 92 MB</strong></div>
+    <p class="online-note">The embedded YouTube video still needs an internet connection.</p>
+    <div class="install-options" id="install-options">
+      <button class="install-action" id="save-offline-action" type="button" disabled>Save offline</button>
+      <a class="continue-action" href="./index.html?continue=online">Continue without downloading</a>
+    </div>
+    <p class="install-status" id="install-status" role="status" aria-live="polite">Preparing this device…</p>
+    <div class="download-progress" id="download-progress" hidden>
+      <div class="progress-label"><span id="progress-label">Saving your songs…</span><strong id="progress-percent">0%</strong></div>
+      <div class="progress-track" id="progress-track" role="progressbar" aria-label="Saving songs for offline listening" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span id="progress-fill"></span>
+      </div>
+      <p class="progress-detail" id="progress-detail">Getting everything ready…</p>
+    </div>
+    <button class="retry-action" id="retry-action" type="button" hidden>Try saving the songs again</button>
+  </main>
+  <script src="./assets/js/install.js" defer></script>
+</body>
+</html>

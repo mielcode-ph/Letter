@@ -4,75 +4,96 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3ec">
   <meta name="description" content="A little mixtape, made with love. Open your letter and press play.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <script>
+    const standaloneApp = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const installComplete = new URLSearchParams(window.location.search).get("install") === "complete";
+    const continueOnline = new URLSearchParams(window.location.search).get("continue") === "online";
+    let offlineReady = false;
+    try {
+      offlineReady = window.localStorage.getItem("letter-mixtape-offline-ready") === "true";
+    } catch (error) {
+      console.error("Could not check offline setup status.", error);
+    }
+    if (!standaloneApp && !installComplete && !continueOnline && !offlineReady) window.location.replace("./install.html");
+    else if (installComplete || continueOnline) window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+  </script>
   <title>Songs for you — a little mixtape</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="overrides.css">
+  <link rel="stylesheet" href="./assets/css/styles.css"><link rel="stylesheet" href="./assets/css/overrides.css">
 </head>
 <body>
   <div class="room-glow" aria-hidden="true"></div>
   <div class="petals" aria-hidden="true"><i>✿</i><i>✧</i><i>❀</i><i>✿</i><i>✧</i><i>❀</i><i>✿</i></div>
   <main class="experience" id="experience">
     <header class="topbar">
-      <a class="wordmark" href="#" aria-label="A little mixtape home"><span>✿</span> little things, with love</a>
       <span class="topbar-note">A LITTLE SOMETHING JUST FOR YOU</span>
       <button class="help-button" id="help-button"><span>?</span> Help</button>
     </header>
     <section class="dashboard" aria-label="Your mixtape">
       <div class="dashboard-heading">
-        <div class="eyebrow"><span>♥</span> FOR SAM <b>•</b> FROM ALEX</div>
+        <div class="eyebrow"><span>♥</span> FOR PRINCESS <b>•</b> FROM HEART</div>
         <h1>Songs for <em>you</em></h1>
         <p>A little soundtrack for a moment worth keeping.</p>
       </div>
       <div class="mixtape-layout">
         <section class="tape-column" aria-label="Mixtape and songs">
           <div class="cassette-wrap">
-            <span class="tape-caption caption-left">SIDE A <i>✿</i></span>
             <div class="cassette" aria-label="Illustration of a pink mixtape cassette">
-              <div class="cassette-topline"><span>LOVE, IN NO PARTICULAR ORDER</span><span>NO. 02</span></div>
-              <div class="tape-label"><span class="label-flower">✿</span><small>A MIXTAPE FOR</small><strong>Songs for you</strong><i>made with love</i><span class="label-side">SIDE A　♥　45 MIN</span></div>
-              <div class="reel-window"><div class="reel"><span></span><i></i><i></i><i></i></div><div class="tape-center"></div><div class="reel"><span></span><i></i><i></i><i></i></div></div>
+              <div class="cassette-topline"><span>LOVE CASSETTE</span><span>NO. 01</span></div>
+              <div class="tape-label"><span class="label-flower">✿</span><small id="cassette-status">A MIXTAPE FOR</small><strong class="cassette-display"><span class="cassette-display-title" id="cassette-track-title">Songs for you</span><span class="cassette-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span></strong><i id="cassette-track-artist">made with love</i><span class="label-side"><span id="cassette-track-number">00 / 09</span><span class="cassette-playback-track" id="cassette-playback-track" role="progressbar" aria-label="Song playback progress" aria-valuemin="0" aria-valuemax="100" ariavaluenow="0"><span id="cassette-playback-fill"></span></span></span></div>
+              <div class="reel-window"><button class="reel reel-rewind" type="button" aria-label="Hold to rewind counterclockwise" title="Choose a song, then hold to rewind counterclockwise"><span></span><i></i><i></i><i></i></button><div class="tape-center"></div><button class="reel reel-forward" type="button" aria-label="Hold to fast-forward clockwise" title="Choose a song, then hold to fast-forward clockwise"><span></span><i></i><i></i><i></i></button></div>
               <div class="cassette-bottom"><span>♥</span><i></i><span>MADE JUST FOR YOU</span></div>
               <span class="sticker sticker-one">♡</span><span class="sticker sticker-two">✿</span>
             </div>
-            <span class="tape-caption caption-right">PLAY ME <i>↘</i></span>
           </div>
-          <div class="track-list" aria-label="Tracklist">
-            <button class="track" data-track="0" aria-label="Play Perfect by Ed Sheeran"><span class="track-number">01</span><span class="track-info"><strong>Perfect</strong><small>Ed Sheeran</small></span><span class="track-duration">4:23</span><span class="track-play">▶</span></button>
-            <button class="track" data-track="1" aria-label="Play All of Me by John Legend"><span class="track-number">02</span><span class="track-info"><strong>All of Me</strong><small>John Legend</small></span><span class="track-duration">4:29</span><span class="track-play">▶</span></button>
-          </div>
+          <div class="track-list" aria-label="Tracklist"></div>
+          <audio id="audio-player" preload="none" hidden></audio>
           <div class="now-playing" aria-live="polite"><span class="equalizer"><i></i><i></i><i></i><i></i></span><span id="playing-label">YOUR MIXTAPE IS WAITING</span><span class="now-time" id="now-time">00:00</span></div>
         </section>
-        <aside class="letter-card" aria-label="A letter from Alex">
+        <aside class="letter-card" aria-label="A letter from Heart">
           <span class="paperclip"></span><div class="letter-top"><span>LINER NOTE</span><b>✳</b></div><div class="letter-rule"></div>
-          <div class="letter-message"><p>Hey you,</p><p>I made you a mixtape — the cassette kind, not a CD player. Side A is us laughing. Side B is me missing you already.</p><p>Press play.</p><p class="letter-signoff">— Alex <span>♡</span></p></div>
+          <div class="letter-message"><p>Hey Princess,</p><p>Here the message will go from bro.</p><p>Truly yours.</p><p class="letter-signoff">— Heart <span>♡</span></p></div>
           <div class="letter-bottom"><span>ALWAYS ON REPEAT</span><button class="finish-button" id="finish-button">FINISH MIXTAPE <b>→</b></button></div>
           <span class="letter-flower">✿</span>
         </aside>
       </div>
       <p class="footer-note">hand-picked, heart-held, and all yours <span>♡</span></p>
     </section>
-    <aside class="floating-note" aria-label="A note for you">
-      <span class="floating-note-icon">♫</span><span class="floating-note-copy"><small>A LITTLE VOICE NOTE</small><strong>A note for you</strong><i>From Alex · 0:18</i></span>
-      <button class="voice-button" id="voice-button" aria-label="Play voice note">▶</button><span class="voice-progress"><i id="voice-progress"></i></span>
-    </aside>
     <button class="bouquet-trigger" id="bouquet-trigger"><span class="bouquet-thumb">✿❀✿</span><span class="bouquet-copy"><small>A LITTLE EXTRA</small><strong>There's more here <i>↗</i></strong></span><span class="bouquet-heart">♥</span></button>
-    <div class="bloom-overlay" aria-hidden="true"></div>
+    <div class="bloom-overlay" aria-hidden="true"><div class="flower-burst"></div></div>
     <section class="envelope-screen" id="envelope-screen" aria-label="Open your letter">
-      <div class="envelope-intro"><span class="intro-kicker">A LITTLE SOMETHING, WITH LOVE</span><h2>Someone made this<br>just <em>for you.</em></h2><p>A few songs, a little note, and a whole lot of love.</p></div>
       <button class="envelope-button" id="open-envelope" aria-label="Open your letter">
-        <span class="envelope-back"></span><span class="envelope-letter"><i>FOR MY FAVORITE PERSON</i><b>Hey you,</b><span>there's something<br> I want you to hear...</span><small>— A</small></span>
-        <span class="envelope-flap"></span><span class="envelope-front-left"></span><span class="envelope-front-right"></span><span class="envelope-front-bottom"></span><span class="wax-seal">♥</span><span class="envelope-sprig">✿<i>❀</i></span>
+        <span class="envelope-back"></span><span class="envelope-letter" aria-hidden="true"></span>
+        <span class="envelope-flap"></span><span class="envelope-front-left"></span><span class="envelope-front-right"></span><span class="envelope-front-bottom"></span><span class="wax-seal" aria-hidden="true">♥</span><span class="envelope-sprig" aria-hidden="true">✿<i>❀</i></span>
       </button>
-      <button class="tap-prompt" id="tap-prompt">Tap to open <span>↓</span></button><span class="envelope-from">SEALED WITH A KISS <i>✿</i></span>
+      <button class="tap-prompt" id="tap-prompt">Tap to open</button>
     </section>
     <section class="modal-backdrop" id="modal-backdrop" hidden>
-      <div class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">A TINY USER GUIDE</span><h2 id="help-title">Made to be <em>felt.</em></h2><p>Tap a song to start your mixtape. The little note in the corner has a message from Alex, and “There's more here” is hiding a little extra.</p><p class="modal-hint">Best enjoyed with a quiet moment and the volume turned up. ♡</p></div>
-      <div class="modal bouquet-modal" role="dialog" aria-modal="true" aria-labelledby="bouquet-title"><button class="modal-close" aria-label="Close">×</button><div class="bouquet-art" aria-hidden="true"><span>✿</span><span>❀</span><span>✿</span><i></i></div><span class="modal-kicker">PICKED WITH LOVE</span><h2 id="bouquet-title">Your bouquet <em>♡</em></h2><p>For making every ordinary day feel like my favorite one.</p><div class="bouquet-song"><span class="mini-play">♫</span><span><strong>Perfect</strong><small>Ed Sheeran · your song</small></span><button id="bouquet-play" aria-label="Play Perfect">▶</button></div><button class="watch-button" id="watch-button">A LITTLE DAYDREAM <span>▶</span></button></div>
-      <div class="modal video-modal" role="dialog" aria-modal="true" aria-labelledby="video-title"><button class="modal-close video-close" aria-label="Close">×</button><div class="video-scene" id="video-scene"><div class="window-frame"><i></i><i></i></div><div class="scene-curtain curtain-left"></div><div class="scene-curtain curtain-right"></div><div class="scene-person person-one"></div><div class="scene-person person-two"></div><div class="scene-caption" id="video-caption">A little daydream <span>♡</span></div><div class="video-controls"><button id="video-play" aria-label="Play video">Ⅱ</button><span class="video-time">0:00 / 1:24</span><button id="video-mute" aria-label="Toggle sound">◖</button><button id="video-fullscreen" aria-label="Toggle fullscreen">⛶</button></div><div class="video-progress"><i id="video-progress"></i></div><button class="more-videos" id="more-videos">MORE LITTLE MOMENTS ↗</button></div><div class="video-info"><span id="video-title">A little daydream</span><span>♡ made with love</span></div></div>
-      <div class="modal thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="thank-you-title"><button class="modal-close" aria-label="Close">×</button><span class="thank-you-flower">✿</span><span class="modal-kicker">SIDE A, SIDE B, FOREVER</span><h2 id="thank-you-title">You're my favorite <em>song.</em></h2><p>Thanks for being here, Sam. I'd pick you, every time.</p><span class="thank-you-signoff">all my love, Alex <i>♡</i></span></div>
+      <div class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">A TINY USER GUIDE</span><h2 id="help-title">Made to be <em>felt.</em></h2><p>Tap a song to start your mixtape. The little note in the corner has a message from Heart, and “There's more here” is hiding a little extra.</p><p class="modal-hint">Best enjoyed with a quiet moment and the volume turned up. ♡</p></div>
+      <div class="modal bouquet-modal" role="dialog" aria-modal="true" aria-labelledby="bouquet-title">
+        <button class="modal-close" aria-label="Close">×</button>
+        <aside class="floating-note" aria-label="A note for you">
+          <span class="floating-note-icon">♫</span><span class="floating-note-copy"><small>A LITTLE VOICE NOTE</small><strong>A note for you</strong><i>From Heart · 0:18</i></span>
+          <button class="voice-button" id="voice-button" aria-label="Play voice note">▶</button><span class="voice-progress"><i id="voice-progress"></i></span>
+        </aside>
+        <div class="bouquet-art" aria-hidden="true"><span>✿</span><span>❀</span><span>✿</span><i></i></div>
+        <span class="modal-kicker">PICKED WITH LOVE</span><h2 id="bouquet-title">Your bouquet <em>♡</em></h2>
+        <p>For making every ordinary day feel like my favorite one.</p>
+        <div class="bouquet-song"><span class="mini-play">♫</span><span><strong>Aphrodite</strong><small>The Ridleys · your song</small></span><button id="bouquet-play" aria-label="Play Aphrodite by The Ridleys">▶</button></div>
+        <div class="youtube-embed">
+          <iframe id="daydream-video" title="Stupid Song music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p class="youtube-offline" hidden>The video needs an internet connection. Your saved mixtape and songs still work offline.</p>
+        </div>
+      </div>
+      <div class="modal thank-you-modal" role="dialog" aria-modal="true" aria-labelledby="thank-you-title"><button class="modal-close" aria-label="Close">×</button><span class="thank-you-flower">✿</span><span class="modal-kicker">SIDE A, SIDE B, FOREVER</span><h2 id="thank-you-title">You're my favorite <em>song.</em></h2><p>Thanks for being here, Princess. I'd pick you, every time.</p><span class="thank-you-signoff">all my love, Heart <i>♡</i></span></div>
     </section>
   </main>
-  <script src="script.js"></script>
+  <script src="./assets/js/script.js"></script>
 </body>
 </html>
